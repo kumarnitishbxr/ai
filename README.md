@@ -1,24 +1,24 @@
 # AI-Powered Internship Recommendation Engine
 
-Production-style full-stack project for personalized internship matching using React, Tailwind CSS, FastAPI, MongoDB, and Python-based recommendation logic.
+Production-style full-stack project for personalized internship matching using React, Tailwind CSS, Node.js, Express, MongoDB, and JavaScript-based recommendation logic.
 
 ## Folder Structure
 
 ```text
 AIproject/
 ├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── db/
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── services/
-│   │   └── utils/
 │   ├── data/
 │   ├── .env.example
 │   ├── README.md
-│   └── requirements.txt
+│   ├── package.json
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── middlewares/
+│       ├── models/
+│       ├── routes/
+│       ├── services/
+│       └── utils/
 ├── frontend/
 │   ├── public/
 │   ├── src/
@@ -57,7 +57,7 @@ AIproject/
 {
   "_id": "ObjectId",
   "email": "student@example.com",
-  "hashed_password": "bcrypt hash",
+  "hashed_password": "bcryptjs hash",
   "profile": {
     "full_name": "string",
     "skills": ["string"],
@@ -139,11 +139,9 @@ Make sure MongoDB is running locally on `mongodb://localhost:27017`.
 
 ```bash
 cd /Users/nitishkumar/Documents/WebDev/E-Commerce/AIproject/backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+npm install
 cp .env.example .env
-uvicorn app.main:app --reload
+npm run dev
 ```
 
 ### 3. Run the frontend
@@ -158,7 +156,7 @@ npm run dev
 ### 4. Open the app
 
 - Frontend: `http://localhost:5173`
-- Backend docs: `http://localhost:8000/docs`
+- Backend health check: `http://localhost:8000/health`
 
 ## Suggested Demo Flow
 
